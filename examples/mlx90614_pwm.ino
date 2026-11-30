@@ -1,8 +1,8 @@
 /*
   NEXUS — MLX90614 single-PWM temperature reader
   Board: classic 5V Arduino Nano (ATmega328P)
-  PWM output: D2
-  Sensor supply: use the voltage specified for your exact 3.3V module
+  PWM output: through a suitable 3.3V-to-5V buffer, then Nano D2
+  Sensor supply: use the voltage specified for your exact module
 
   The module must already be configured for SINGLE PWM output in EEPROM.
   This sketch reads the PWM waveform directly; it does not use I2C and
@@ -14,6 +14,10 @@
 
   In PWM mode, the sensor's SCL input must be held HIGH. Some breakout
   boards do this on the PCB. Check the exact board before wiring.
+
+  The MLX90614 B-version output HIGH can be below the Nano's guaranteed
+  5V input-HIGH threshold, so use a suitable 3.3V-input / 5V-output
+  buffer between the sensor's PWM output and D2.
 */
 
 const byte MLX_PWM_PIN = 2;
