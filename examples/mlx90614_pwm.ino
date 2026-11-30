@@ -1,47 +1,83 @@
 /*
-  NEXUS — MLX90614 PWM output
-  Board: classic 5V Arduino Nano
-  Signal: D2
+  NEXUS — MLX90614 single-PWM temperature reader
+  Board: classic 5V Arduino Nano (ATmega328P)
+  PWM output: D2
+  Sensor supply: use the voltage specified for your exact 3.3V module
 
-  The MLX90614 must already be configured for PWM in its EEPROM.
-  This sketch reads the PWM waveform directly; it does NOT use I2C.
+  The module must already be configured for SINGLE PWM output in EEPROM.
+  This sketch reads the PWM waveform directly; it does not use I2C and
+  does not write to EEPROM.
 
-  It prints duty cycle and frequency-related pulse timing. Convert duty
-  cycle to temperature only after confirming the PWM temperature range
-  programmed in this sensor's EEPROM / exact datasheet configuration.
+  The standard MLX90614 PWM temperature range is -20 to +120 C.
+  If the module's EEPROM rescale limits were customized, change the two
+  constants below to match those EEPROM values.
+
+  In PWM mode, the sensor's SCL input must be held HIGH. Some breakout
+  boards do this on the PCB. Check the exact board before wiring.
 */
 
 const byte MLX_PWM_PIN = 2;
-const unsigned long PULSE_TIMEOUT_US = 25000UL;
+
+// Standard MLX90614 PWM EEPROM scaling limits.
+// Change these if your module was programmed with a custom range.
+const float EEPROM_TEMP_MIN_C = -20.0f;
+const float EEPROM_TEMP_MAX_C = 120.0f;
+
+// Long enough for the MLX90614's configurable single-PWM period.
+const unsigned long PULSE_TIMEOUT_US = 150000UL;
 
 void setup() {
   pinMode(MLX_PWM_PIN, INPUT);
   Serial.begin(9600);
+  delay(300); // Allow the sensor to finish its power-on settling time.
+
+  Serial.println(F("NEXUS MLX90614 PWM reader"));
+  Serial.println(F("Assumes single PWM, EEPROM range -20..120 C."));
 }
 
 void loop() {
+  // The complete HIGH width includes the start interval and encoded data.
   unsigned long highUs = pulseIn(MLX_PWM_PIN, HIGH, PULSE_TIMEOUT_US);
   unsigned long lowUs  = pulseIn(MLX_PWM_PIN, LOW, PULSE_TIMEOUT_US);
 
   if (highUs == 0 || lowUs == 0) {
-    Serial.println("No valid PWM detected. Check D2, GND, power and EEPROM PWM mode.");
+    Serial.println(F("No complete PWM period. Check VCC, GND, D2 and PWM mode."));
     delay(500);
     return;
   }
 
   unsigned long periodUs = highUs + lowUs;
-  float dutyPercent = (100.0 * highUs) / periodUs;
-  float frequencyHz = 1000000.0 / periodUs;
+  float duty = (float)highUs / (float)periodUs;
 
-  Serial.print("HIGH: ");
-  Serial.print(highUs);
-  Serial.print(" us | LOW: ");
-  Serial.print(lowUs);
-  Serial.print(" us | Duty: ");
-  Serial.print(dutyPercent, 2);
-  Serial.print("% | Frequency: ");
+  // Single-PWM valid data normally occupies 12.5% to 62.5% duty.
+  // A duty near 87.5% indicates the MLX90614 fatal EEPROM error band.
+  if (duty < 0.10f || duty > 0.70f) {
+    Serial.print(F("Unexpected single-PWM duty cycle: "));
+    Serial.print(duty * 100.0f, 2);
+    Serial.println(F("%; check PWM format and sensor status."));
+    delay(300);
+    return;
+  }
+
+  // Melexis single-PWM conversion:
+  // T = 2 * (D - 0.125) * (Tmax - Tmin) + Tmin
+  // where D is HIGH_TIME / PERIOD and Tmin/Tmax are EEPROM rescale limits.
+  float temperatureC =
+      2.0f * (duty - 0.125f) *
+      (EEPROM_TEMP_MAX_C - EEPROM_TEMP_MIN_C) +
+      EEPROM_TEMP_MIN_C;
+
+  float frequencyHz = 1000000.0f / (float)periodUs;
+
+  Serial.print(F("Object temperature: "));
+  Serial.print(temperatureC, 2);
+  Serial.print(F(" C | Duty: "));
+  Serial.print(duty * 100.0f, 2);
+  Serial.print(F("% | Period: "));
+  Serial.print(periodUs);
+  Serial.print(F(" us | Frequency: "));
   Serial.print(frequencyHz, 1);
-  Serial.println(" Hz");
+  Serial.println(F(" Hz"));
 
-  delay(200);
+  delay(150);
 }
