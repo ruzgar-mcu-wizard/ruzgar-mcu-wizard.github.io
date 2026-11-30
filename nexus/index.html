@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="NEXUS Sensor Kit documentation, module guides, examples and troubleshooting.">
+<title>NEXUS | Sensor Kit Help Center</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#101a2b;--blue:#398bff;--cyan:#69d5ff;--text:#e8f0ff;--muted:#91a1ba;--line:#ffffff18}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#174b9655,transparent 48%),var(--bg);color:var(--text);font:16px/1.6 system-ui,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1080px,90%);margin:auto}
+header{position:sticky;top:0;z-index:5;background:#080d18df;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}.logo{font-weight:900;letter-spacing:2px}.logo span{color:var(--blue)}nav{display:flex;gap:22px;flex-wrap:wrap}nav a{font-size:13px;color:var(--muted)}nav a:hover{color:var(--cyan)}
+.hero{padding:92px 0 64px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(48px,8vw,82px);line-height:1.02;letter-spacing:-4px;margin:16px 0}.hero h1 span{color:var(--blue)}.hero p{max-width:650px;color:var(--muted);font-size:18px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{padding:11px 16px;border-radius:9px;background:var(--blue);font-size:13px;font-weight:800}.btn.alt{background:transparent;border:1px solid var(--line)}
+section{padding:35px 0 52px;scroll-margin-top:85px}.head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:20px}h2{margin:4px 0 0;font-size:30px;letter-spacing:-1px}.muted{color:var(--muted)}.search{width:min(100%,330px);padding:11px 13px;border-radius:9px;border:1px solid var(--line);background:#0d1727;color:var(--text);font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px}.card{padding:20px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#132039,var(--panel));min-height:150px}.symbol{font-size:23px}.card h3{font-size:16px;margin:8px 0 5px}.card p{font-size:13px;color:var(--muted);margin:0}.tag{display:inline-block;margin-top:13px;padding:3px 8px;border:1px solid var(--line);border-radius:99px;color:#9bc6ff;font-size:10px;font-weight:750;letter-spacing:.5px}
+.note{padding:19px 20px;border:1px solid #245075;border-radius:12px;background:#0d1c30;color:var(--muted)}.note strong{color:var(--text)}.empty{display:none;color:var(--muted);padding:18px 0}
+footer{border-top:1px solid var(--line);padding:25px 0 38px;color:var(--muted);font-size:12px}
+@media(max-width:600px){.nav{padding:13px 0;align-items:flex-start;flex-direction:column}nav{gap:15px}.hero{padding:65px 0 40px}.hero h1{letter-spacing:-2px}.head{align-items:stretch;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="#top">NEXUS<span>.</span></a><nav aria-label="Main navigation"><a href="#modules">Modules</a><a href="#examples">Examples</a><a href="#downloads">Downloads</a><a href="#support">Support</a></nav></div></header>
+<main id="top">
+<section class="hero wrap"><div class="eyebrow">Sensor Kit · Help Center</div><h1>Make things<br><span>make sense.</span></h1><p>Welcome to the NEXUS Sensor Kit Help Center. Learn what each module does, identify its wires, and find a starting point for your next experiment. Plug in, explore, learn.</p><div class="actions"><a class="btn" href="#modules">Explore modules ↓</a><a class="btn alt" href="#examples">Browse examples</a></div></section>
+<section class="wrap" id="modules"><div class="head"><div><div class="eyebrow">Reference library</div><h2>Module guides</h2><div class="muted">Search the kit's components.</div></div><input id="search" class="search" type="search" placeholder="Search modules…" aria-label="Search modules"></div>
+<div class="grid" id="grid">
+<article class="card" data-key="b502 potentiometer analog variable resistor"><div class="symbol">🎚️</div><h3>B502 Potentiometer</h3><p>Adjustable resistance for analog input experiments.</p><span class="tag">3 WIRES · ANALOG</span></article>
+<article class="card" data-key="mlx90614 baa infrared temperature pwm"><div class="symbol">🌡️</div><h3>MLX90614-BAA</h3><p>Non-contact infrared temperature sensing. This kit's module is configured for PWM output.</p><span class="tag">3 WIRES · PWM</span></article>
+<article class="card" data-key="tsop1838 infrared ir receiver"><div class="symbol">📡</div><h3>TSOP1838</h3><p>Receives modulated infrared remote-control signals.</p><span class="tag">3 WIRES · DIGITAL</span></article>
+<article class="card" data-key="ws2812b addressable rgb led"><div class="symbol">🌈</div><h3>WS2812B</h3><p>Individually addressable RGB LED experiments.</p><span class="tag">3 WIRES · DIGITAL</span></article>
+<article class="card" data-key="ttp223 capacitive touch sensor"><div class="symbol">👆</div><h3>TTP223 Touch</h3><p>Capacitive touch input module.</p><span class="tag">3 WIRES · DIGITAL</span></article>
+<article class="card" data-key="dht11 humidity temperature sensor"><div class="symbol">💧</div><h3>DHT11</h3><p>Basic ambient temperature and humidity sensing.</p><span class="tag">3 WIRES · DIGITAL</span></article>
+<article class="card" data-key="10k ntc thermistor temperature resistor"><div class="symbol">🌡️</div><h3>10kΩ NTC Thermistor</h3><p>Temperature-dependent resistor for voltage-divider experiments.</p><span class="tag">2 WIRES · ANALOG</span></article>
+<article class="card" data-key="button board push button indicator leds"><div class="symbol">🔘</div><h3>Button Board</h3><p>Push-button input board with four indicator LEDs.</p><span class="tag">3 WIRES · DIGITAL</span></article>
+<article class="card" data-key="rumble vibration motors"><div class="symbol">〰️</div><h3>Rumble Motors</h3><p>Vibration output motors. These do not include driver circuits.</p><span class="tag">2 WIRES · OUTPUT</span></article>
+<article class="card" data-key="mg90 continuous rotation servo"><div class="symbol">⚙️</div><h3>MG90 Continuous-Rotation Servo</h3><p>Motorized output with an onboard control board.</p><span class="tag">3 WIRES · SERVO</span></article>
+<article class="card" data-key="omron g5pa relay 12v"><div class="symbol">🔌</div><h3>Omron G5PA-1-M Relay</h3><p>12V relay. Check its electrical requirements before connecting.</p><span class="tag">4 WIRES · RELAY</span></article>
+<article class="card" data-key="usb a female data port"><div class="symbol">🔗</div><h3>USB-A Data Port</h3><p>Breakout wiring for USB data and power connections.</p><span class="tag">4 WIRES · USB</span></article>
+</div><div class="empty" id="empty">No matching modules. Try another search.</div></section>
+<section class="wrap" id="examples"><div class="eyebrow">Learn by doing</div><h2>Example projects</h2><div class="grid" style="margin-top:20px"><article class="card"><div class="symbol">🧪</div><h3>Getting started</h3><p>Set up your breadboard, identify power rails, and learn the kit's wire color convention.</p><span class="tag">GUIDE IN PROGRESS</span></article><article class="card"><div class="symbol">📈</div><h3>Read an analog input</h3><p>Use a potentiometer to see how an analog reading changes as you turn the knob.</p><span class="tag">GUIDE IN PROGRESS</span></article><article class="card"><div class="symbol">💡</div><h3>Control an RGB LED</h3><p>Explore addressable LEDs and basic color control.</p><span class="tag">GUIDE IN PROGRESS</span></article></div></section>
+<section class="wrap" id="downloads"><div class="eyebrow">Files & resources</div><h2>Downloads</h2><p class="muted" style="margin:10px 0 18px">Example sketches, quick-start documents, and kit resources will be collected here.</p><div class="note"><strong>Resource library is being prepared.</strong><br>Download links will be added as each guide and example is checked.</div></section>
+<section class="wrap" id="support"><div class="eyebrow">Need a hand?</div><h2>Support & troubleshooting</h2><p class="muted" style="margin:10px 0 18px">Start with the module's guide, confirm the board's voltage requirements, and check the pinout before powering anything.</p><div class="note"><strong>Wire color convention</strong><br>Red = VCC · Black = GND · Yellow = signal/data.<br>Wire colors are identifiers, not a substitute for checking the module pinout and voltage rating. Some modules need additional driver or support circuitry.</div></section>
+</main>
+<footer><div class="wrap">NEXUS Sensor Kit · Help Center · Part of the Rüzgar GitHub Pages site</div></footer>
+<script>
+const input=document.getElementById('search'),cards=[...document.querySelectorAll('#grid .card')],empty=document.getElementById('empty');
+input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();let n=0;for(const c of cards){const ok=(c.dataset.key+' '+c.innerText).toLowerCase().includes(q);c.hidden=!ok;if(ok)n++}empty.style.display=n?'none':'block'});
+</script>
+</body></html>
