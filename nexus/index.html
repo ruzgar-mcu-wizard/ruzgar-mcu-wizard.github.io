@@ -4,46 +4,324 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d18">
-<meta name="description" content="NEXUS Sensor Kit documentation, module guides, examples and troubleshooting.">
-<title>NEXUS | Sensor Kit Help Center</title>
+<meta name="description" content="Meet NEXUS Sensor Kit: a modular electronics learning kit for exploring sensors, inputs, outputs and practical breadboard experiments.">
+<title>NEXUS | Modular Sensor Kit</title>
 <style>
-:root{color-scheme:dark;--bg:#080d18;--panel:#101a2b;--blue:#398bff;--cyan:#69d5ff;--text:#e8f0ff;--muted:#91a1ba;--line:#ffffff18}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#174b9655,transparent 48%),var(--bg);color:var(--text);font:16px/1.6 system-ui,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1080px,90%);margin:auto}
-header{position:sticky;top:0;z-index:5;background:#080d18df;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}.logo{font-weight:900;letter-spacing:2px}.logo span{color:var(--blue)}nav{display:flex;gap:22px;flex-wrap:wrap}nav a{font-size:13px;color:var(--muted)}nav a:hover{color:var(--cyan)}
-.hero{padding:92px 0 64px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(48px,8vw,82px);line-height:1.02;letter-spacing:-4px;margin:16px 0}.hero h1 span{color:var(--blue)}.hero p{max-width:650px;color:var(--muted);font-size:18px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{padding:11px 16px;border-radius:9px;background:var(--blue);font-size:13px;font-weight:800}.btn.alt{background:transparent;border:1px solid var(--line)}
-section{padding:35px 0 52px;scroll-margin-top:85px}.head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:20px}h2{margin:4px 0 0;font-size:30px;letter-spacing:-1px}.muted{color:var(--muted)}.search{width:min(100%,330px);padding:11px 13px;border-radius:9px;border:1px solid var(--line);background:#0d1727;color:var(--text);font:inherit}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px}.card{padding:20px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#132039,var(--panel));min-height:150px}.symbol{font-size:23px}.card h3{font-size:16px;margin:8px 0 5px}.card p{font-size:13px;color:var(--muted);margin:0}.tag{display:inline-block;margin-top:13px;padding:3px 8px;border:1px solid var(--line);border-radius:99px;color:#9bc6ff;font-size:10px;font-weight:750;letter-spacing:.5px}
-.note{padding:19px 20px;border:1px solid #245075;border-radius:12px;background:#0d1c30;color:var(--muted)}.note strong{color:var(--text)}.empty{display:none;color:var(--muted);padding:18px 0}
-footer{border-top:1px solid var(--line);padding:25px 0 38px;color:var(--muted);font-size:12px}
-@media(max-width:600px){.nav{padding:13px 0;align-items:flex-start;flex-direction:column}nav{gap:15px}.hero{padding:65px 0 40px}.hero h1{letter-spacing:-2px}.head{align-items:stretch;flex-direction:column}}
+:root{
+  color-scheme:dark;
+  --bg:#080d18;--bg-soft:#0b1220;--panel:#101a2c;--panel-2:#14223a;
+  --blue:#4b91ff;--cyan:#76dcff;--mint:#85f0d1;--text:#f1f6ff;
+  --muted:#9aaac2;--line:rgba(181,207,255,.13);--line-strong:rgba(181,207,255,.22);
+  --radius:22px;--shadow:0 24px 70px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 78% 2%,rgba(39,105,207,.18),transparent 38%),radial-gradient(ellipse at 5% 45%,rgba(27,107,133,.08),transparent 34%)}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.wrap{width:min(1160px,calc(100% - 48px));margin-inline:auto}
+.site-header{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);background:rgba(8,13,24,.82);backdrop-filter:blur(18px)}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:inline-flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.12em;font-size:14px}
+.brand-mark{width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(118,220,255,.35);border-radius:11px;background:linear-gradient(145deg,rgba(75,145,255,.28),rgba(118,220,255,.08));color:var(--cyan);font-size:12px;letter-spacing:-.06em}
+.brand small{display:block;color:var(--muted);font-size:9px;font-weight:700;letter-spacing:.2em;margin-top:-2px}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{color:var(--muted);font-size:12px;font-weight:650;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{padding:10px 15px;border:1px solid var(--line-strong);border-radius:10px;color:var(--text)!important}
+.hero{position:relative;isolation:isolate;padding:96px 0 70px;overflow:hidden}
+.hero:before{content:"";position:absolute;z-index:-1;right:-140px;top:4px;width:620px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(45,117,220,.2),rgba(36,87,162,.07) 42%,transparent 70%);filter:blur(8px)}
+.hero-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(340px,.9fr);align-items:center;gap:54px}
+.kicker{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:10px;font-weight:850;letter-spacing:.2em;text-transform:uppercase}
+.kicker:before{content:"";width:22px;height:1px;background:var(--cyan)}
+.hero h1{max-width:690px;margin:20px 0 18px;font-size:clamp(48px,7.2vw,82px);line-height:.99;letter-spacing:-.065em;font-weight:780}
+.hero h1 span{display:block;color:transparent;background:linear-gradient(100deg,#78dfff 3%,#599dff 62%,#9d9aff);background-clip:text;-webkit-background-clip:text}
+.hero-copy{max-width:590px;color:var(--muted);font-size:17px;line-height:1.8;margin:0}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 18px;border-radius:11px;font-size:12px;font-weight:800;transition:transform .2s,border-color .2s,background .2s}
+.button:hover{transform:translateY(-2px)}
+.button-primary{background:linear-gradient(105deg,#367cf0,#4da9f5);color:white;box-shadow:0 10px 30px rgba(52,126,238,.22)}
+.button-secondary{border:1px solid var(--line-strong);background:rgba(255,255,255,.025);color:var(--text)}
+.button-secondary:hover{border-color:rgba(118,220,255,.5)}
+.hero-footnote{margin-top:22px;color:#71839e;font-size:11px;letter-spacing:.03em}
+.hero-visual{position:relative;min-height:390px;display:grid;place-items:center}
+.visual-glow{position:absolute;width:310px;height:310px;border-radius:50%;background:rgba(43,127,231,.18);filter:blur(70px)}
+.kit-panel{position:relative;width:min(100%,420px);padding:22px;border:1px solid rgba(169,206,255,.22);border-radius:24px;background:linear-gradient(145deg,rgba(24,42,69,.94),rgba(12,22,39,.94));box-shadow:var(--shadow);transform:rotate(2deg)}
+.kit-panel:before{content:"";position:absolute;inset:8px;border:1px solid rgba(169,206,255,.07);border-radius:18px;pointer-events:none}
+.panel-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.panel-brand{font-size:11px;font-weight:850;letter-spacing:.18em}
+.panel-label{color:var(--muted);font-size:9px;letter-spacing:.13em}
+.status-dot{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px rgba(133,240,209,.65)}
+.board{position:relative;margin:21px auto 17px;width:100%;max-width:310px;min-height:218px;padding:18px;border:1px solid rgba(118,220,255,.22);border-radius:15px;background:linear-gradient(135deg,#102d45,#102238 50%,#0c1b2d);overflow:hidden}
+.board:before,.board:after{content:"";position:absolute;border:1px solid rgba(118,220,255,.13);border-radius:50%}
+.board:before{width:190px;height:190px;right:-65px;top:-75px}
+.board:after{width:120px;height:120px;left:-65px;bottom:-65px}
+.board-trace{position:absolute;height:1px;background:rgba(118,220,255,.28);transform-origin:left}
+.trace-a{width:95px;left:23px;top:54px;transform:rotate(25deg)}
+.trace-b{width:86px;right:18px;top:126px;transform:rotate(-28deg)}
+.trace-c{width:105px;left:42px;bottom:44px;transform:rotate(-18deg)}
+.chip{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:112px;height:91px;display:grid;place-items:center;border:1px solid rgba(118,220,255,.52);border-radius:12px;background:linear-gradient(145deg,#1c4d70,#102e4a);box-shadow:0 0 34px rgba(48,153,227,.18);text-align:center}
+.chip strong{display:block;font-size:19px;letter-spacing:.12em}
+.chip small{display:block;color:#9bcbe5;font-size:8px;letter-spacing:.2em}
+.chip:before,.chip:after{content:"";position:absolute;left:13px;right:13px;height:5px;background:repeating-linear-gradient(90deg,#77c7df 0 2px,transparent 2px 10px)}
+.chip:before{top:-6px}.chip:after{bottom:-6px}
+.pin{position:absolute;width:7px;height:7px;border:1px solid rgba(118,220,255,.65);border-radius:2px;background:#3d96be}
+.p1{left:24px;top:22px}.p2{right:24px;top:28px}.p3{right:29px;bottom:27px}.p4{left:29px;bottom:25px}
+.module-mini-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.module-mini{padding:10px 5px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.025);text-align:center}
+.module-mini b{display:block;font-size:17px;font-weight:500}.module-mini span{display:block;margin-top:4px;color:var(--muted);font-size:8px;letter-spacing:.08em}
+.panel-bottom{display:flex;justify-content:space-between;gap:12px;margin-top:16px;color:#7189a8;font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+.quick-facts{border-block:1px solid var(--line);background:rgba(255,255,255,.018)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);padding:23px 0}
+.fact{padding:2px 28px;border-right:1px solid var(--line)}
+.fact:first-child{padding-left:0}.fact:last-child{border:0}
+.fact strong{display:block;font-size:13px;letter-spacing:.01em}.fact span{display:block;margin-top:3px;color:var(--muted);font-size:11px}
+.section{padding:86px 0;scroll-margin-top:75px}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:26px;margin-bottom:30px}
+.section-kicker{color:var(--cyan);font-size:10px;font-weight:850;letter-spacing:.19em;text-transform:uppercase}
+h2{margin:7px 0 0;font-size:clamp(30px,4vw,43px);line-height:1.1;letter-spacing:-.045em}
+.section-intro{max-width:440px;margin:0;color:var(--muted);font-size:13px}
+.module-tools{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.search-wrap{position:relative;flex:1;max-width:420px}
+.search-wrap:before{content:"⌕";position:absolute;left:14px;top:7px;color:#8298b8;font-size:22px;pointer-events:none}
+.search{width:100%;height:46px;padding:0 15px 0 42px;border:1px solid var(--line-strong);border-radius:12px;outline:none;background:#0c1525;color:var(--text);font:inherit;font-size:12px;transition:border-color .2s,box-shadow .2s}
+.search::placeholder{color:#71839e}
+.search:focus{border-color:rgba(118,220,255,.55);box-shadow:0 0 0 3px rgba(118,220,255,.09)}
+.module-count{color:var(--muted);font-size:11px;white-space:nowrap}
+.module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.module-card{position:relative;display:flex;flex-direction:column;min-height:225px;padding:21px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(150deg,rgba(19,32,53,.95),rgba(12,20,34,.95));transition:transform .22s,border-color .22s,background .22s;overflow:hidden}
+.module-card:after{content:"";position:absolute;right:-48px;top:-58px;width:135px;height:135px;border-radius:50%;background:rgba(64,139,232,.055);transition:background .2s}
+.module-card:hover{transform:translateY(-4px);border-color:rgba(118,220,255,.32);background:linear-gradient(150deg,#172943,#101d31)}
+.module-card:hover:after{background:rgba(64,139,232,.11)}
+.module-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}
+.module-icon{width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(118,220,255,.18);border-radius:13px;background:rgba(67,144,220,.09);font-size:21px}
+.module-index{color:#637894;font-size:9px;font-weight:800;letter-spacing:.14em}
+.module-card h3{position:relative;z-index:1;margin:0 0 8px;font-size:15px;line-height:1.35;letter-spacing:-.015em}
+.module-card p{position:relative;z-index:1;margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+.tag{position:relative;z-index:1;align-self:flex-start;margin-top:auto;padding:6px 9px;border:1px solid rgba(118,220,255,.17);border-radius:7px;background:rgba(63,139,216,.075);color:#a9d7ff;font-size:9px;font-weight:850;letter-spacing:.08em}
+.empty{display:none;padding:25px;border:1px dashed var(--line-strong);border-radius:13px;color:var(--muted);font-size:13px;text-align:center}
+.split-section{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.feature-card{position:relative;min-height:260px;padding:27px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,#12213a,#0d1728);overflow:hidden}
+.feature-card .feature-icon{font-size:25px}
+.feature-card h3{margin:18px 0 8px;font-size:19px;letter-spacing:-.025em}
+.feature-card p{max-width:440px;margin:0;color:var(--muted);font-size:13px}
+.feature-card .tag{margin-top:20px}
+.resources{display:grid;grid-template-columns:1fr auto;align-items:center;gap:30px;padding:30px;border:1px solid rgba(118,220,255,.2);border-radius:var(--radius);background:linear-gradient(110deg,rgba(23,58,94,.48),rgba(14,26,44,.9))}
+.resources h3{margin:8px 0;font-size:21px;letter-spacing:-.03em}
+.resources p{max-width:620px;margin:0;color:var(--muted);font-size:13px}
+.resource-status{display:inline-flex;align-items:center;gap:8px;color:#a8d7ff;font-size:10px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+.resource-status:before{content:"";width:7px;height:7px;border-radius:50%;background:#f2c36d;box-shadow:0 0 12px rgba(242,195,109,.4)}
+.support-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:16px}
+.support-card,.notes-card{padding:26px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,#111f35,#0d1728)}
+.support-card h3,.notes-card h3{margin:0 0 9px;font-size:18px}
+.support-card p{margin:0;color:var(--muted);font-size:13px}
+.email-link{display:inline-flex;margin-top:19px;padding:11px 14px;border:1px solid rgba(118,220,255,.25);border-radius:10px;background:rgba(68,143,219,.08);color:var(--cyan);font-size:12px;font-weight:750;overflow-wrap:anywhere}
+.note-block{padding:15px 0;border-top:1px solid var(--line)}
+.note-block:first-of-type{margin-top:10px}
+.note-block strong{display:block;margin-bottom:4px;font-size:11px;letter-spacing:.04em}
+.note-block p{margin:0;color:var(--muted);font-size:11px;line-height:1.75}
+.site-footer{border-top:1px solid var(--line);background:#070b13}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 0}
+.footer-copy{color:#71839e;font-size:10px}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap}
+.footer-links a{color:var(--muted);font-size:10px}.footer-links a:hover{color:var(--cyan)}
+@media(max-width:900px){
+ .hero-layout{grid-template-columns:1fr  .85fr;gap:20px}.hero{padding-top:76px}.hero-visual{min-height:350px}
+ .module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+ .wrap{width:min(100% - 34px,560px)}
+ .nav{min-height:68px}.nav-links{gap:13px}.nav-links a{font-size:10px}.nav-cta{padding:8px 10px}
+ .hero{padding:65px 0 44px}.hero-layout{grid-template-columns:1fr;gap:28px}.hero h1{font-size:clamp(48px,13vw,70px)}
+ .hero-copy{font-size:15px}.hero-visual{min-height:300px}.kit-panel{max-width:390px;transform:none}
+ .facts{padding:18px 0}.fact{padding:2px 12px}.fact strong{font-size:11px}.fact span{font-size:9px}
+ .section{padding:62px 0}.section-heading{align-items:flex-start;flex-direction:column;gap:10px}
+ .module-tools{align-items:stretch;flex-direction:column}.search-wrap{max-width:none}
+ .split-section,.support-grid{grid-template-columns:1fr}.feature-card{min-height:220px}
+ .resources{grid-template-columns:1fr;padding:24px}.resources .button{justify-self:start}
+ .footer-inner{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:420px){
+ .brand{font-size:12px}.brand-mark{width:31px;height:31px}.nav-links{gap:9px}.nav-links a{font-size:9px}
+ .nav-cta{display:none}.module-grid{grid-template-columns:1fr}.module-card{min-height:200px}
+ .facts{grid-template-columns:1fr;gap:12px}.fact,.fact:first-child{padding:0;border:0}.fact span{display:inline;margin-left:7px}
+ .hero-visual{min-height:280px}.kit-panel{padding:15px}.board{min-height:190px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="logo" href="#top">NEXUS<span>.</span></a><nav aria-label="Main navigation"><a href="#modules">Modules</a><a href="#examples">Examples</a><a href="#downloads">Downloads</a><a href="#support">Support</a></nav></div></header>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="NEXUS Sensor Kit home"><span class="brand-mark">NX</span><span>NEXUS<small>SENSOR KIT</small></span></a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#modules">Modules</a><a href="#projects">Projects</a><a href="#resources">Resources</a><a href="#support" class="nav-cta">Get support ↗</a>
+    </nav>
+  </div>
+</header>
 <main id="top">
-<section class="hero wrap"><div class="eyebrow">Sensor Kit · Help Center</div><h1>Make things<br><span>make sense.</span></h1><p>Welcome to the NEXUS Sensor Kit Help Center. Learn what each module does, identify its wires, and find a starting point for your next experiment. Plug in, explore, learn.</p><div class="actions"><a class="btn" href="#modules">Explore modules ↓</a><a class="btn alt" href="#examples">Browse examples</a></div></section>
-<section class="wrap" id="modules"><div class="head"><div><div class="eyebrow">Reference library</div><h2>Module guides</h2><div class="muted">Search the kit's components.</div></div><input id="search" class="search" type="search" placeholder="Search modules…" aria-label="Search modules"></div>
-<div class="grid" id="grid">
-<article class="card" data-key="5k linear potentiometer analog variable resistor"><div class="symbol">🎚️</div><h3>5K Linear Potentiometer</h3><p>Adjustable resistance for analog input experiments. Passive component; use a suitable circuit voltage for your controller.</p><span class="tag">PASSIVE · NO FIXED SUPPLY</span></article>
-<article class="card" data-key="mlx90614 non contact infrared temperature pwm"><div class="symbol">🌡️</div><h3>MLX90614 Non-Contact IR Temperature</h3><p>Non-contact infrared temperature sensing. This module is configured for PWM output.</p><span class="tag">3.3V SUPPLY · PWM</span></article>
-<article class="card" data-key="tsop1838 ir remote sensor receiver"><div class="symbol">📡</div><h3>TSOP1838 IR Remote Sensor</h3><p>Receives modulated infrared remote-control signals.</p><span class="tag">2–5.5V SUPPLY · DIGITAL</span></article>
-<article class="card" data-key="ws2812b rgb led addressable"><div class="symbol">🌈</div><h3>WS2812B RGB LED</h3><p>Individually addressable RGB LED experiments.</p><span class="tag">3.5–5.3V SUPPLY · DIGITAL</span></article>
-<article class="card" data-key="ttp223 touch capacitive input"><div class="symbol">👆</div><h3>TTP223 Touch</h3><p>Capacitive touch input module.</p><span class="tag">2–5.5V SUPPLY · DIGITAL</span></article>
-<article class="card" data-key="dht11 thermo hygrometer humidity temperature"><div class="symbol">💧</div><h3>DHT11 Thermo-Hygrometer</h3><p>Basic ambient temperature and humidity sensing.</p><span class="tag">3.3–5.5V SUPPLY · DIGITAL</span></article>
-<article class="card" data-key="10k ntc thermistor temperature resistor"><div class="symbol">🌡️</div><h3>10kΩ NTC Thermistor</h3><p>Temperature-dependent resistor for voltage-divider experiments. Passive component; voltage depends on the divider circuit.</p><span class="tag">PASSIVE · NO FIXED SUPPLY</span></article>
-<article class="card" data-key="rumble vibration motors"><div class="symbol">〰️</div><h3>Rumble Motors</h3><p>Vibration output motors. These do not include driver circuits; confirm the exact motor's rated voltage before use.</p><span class="tag">3–6V SUPPLY · MOTOR</span></article>
-<article class="card" data-key="mg90 continuous rotation servo"><div class="symbol">⚙️</div><h3>MG90 Continuous-Rotation Servo</h3><p>Continuous-rotation servo with an onboard control board.</p><span class="tag">4.8–6V SUPPLY · SERVO</span></article>
-<article class="card" data-key="usb a data port breakout"><div class="symbol">🔗</div><h3>USB-A Data Port</h3><p>5 Cm USB data breakout. USB VBUS is nominally 5V; follow the USB host/device requirements.</p><span class="tag">5V VBUS · USB</span></article>
-<article class="card" data-key="usb a data cable 50cm"><div class="symbol">🔗</div><h3>USB-A Data Cable</h3><p>50 Cm USB data breakout. USB VBUS is nominally 5V; follow the USB host/device requirements.</p><span class="tag">5V VBUS · USB</span></article>
-<article class="card" data-key="usb a power cable 30cm"><div class="symbol">🔗</div><h3>USB-A Power Cable</h3><p>30 Cm USB power breakout. USB VBUS is nominally 5V.</p><span class="tag">5V VBUS · USB</span></article>
-</div><div class="empty" id="empty">No matching modules. Try another search.</div></section>
-<section class="wrap" id="examples"><div class="eyebrow">Learn by doing</div><h2>Example projects</h2><div class="grid" style="margin-top:20px"><article class="card"><div class="symbol">🧪</div><h3>Getting started</h3><p>Set up your breadboard, identify power rails, and learn the kit's wire color convention.</p><span class="tag">GUIDE IN PROGRESS</span></article><article class="card"><div class="symbol">📈</div><h3>Read an analog input</h3><p>Use a potentiometer to see how an analog reading changes as you turn the knob.</p><span class="tag">GUIDE IN PROGRESS</span></article><article class="card"><div class="symbol">💡</div><h3>Control an RGB LED</h3><p>Explore addressable LEDs and basic color control.</p><span class="tag">GUIDE IN PROGRESS</span></article></div></section>
-<section class="wrap" id="downloads"><div class="eyebrow">Files & resources</div><h2>Downloads</h2><p class="muted" style="margin:10px 0 18px">Example sketches, quick-start documents, and kit resources will be collected here.</p><div class="note"><strong>Resource library is being prepared.</strong><br>Download links will be added as each guide and example is checked.</div></section>
-<section class="wrap" id="support"><div class="eyebrow">Need a hand?</div><h2>Support & troubleshooting</h2><p class="muted" style="margin:10px 0 18px">Start with the module's guide, confirm the board's voltage requirements, and check the pinout before powering anything.</p><p style="margin:0 0 18px">Contact: <a href="mailto:ruzgarefecelik67@gmail.com" style="color:#69d5ff">ruzgarefecelik67@gmail.com</a></p><div class="note"><strong>Supply voltage notes</strong><br>Voltage labels show the component supply range or nominal rail, not necessarily the logic-signal voltage. Passive parts have no fixed supply voltage. Check the exact component variant and wiring before powering it.<br><br><strong>Heat shrink color convention</strong><br>Red = VCC · Black = GND · Yellow = signal/data.<br>Heat shrink colors are identifiers, not a substitute for checking the module pinout and voltage rating. Some modules need additional driver or support circuitry.<br><br><strong>Wire color convention</strong><br>Red = VCC · Black = GND · Green / white = signal / data.<br>Wire colors are identifiers, not a substitute for checking the module pinout and voltage rating. Some modules need additional driver or support circuitry.</div></section>
+  <section class="hero">
+    <div class="wrap hero-layout">
+      <div>
+        <div class="kicker">NEXUS Sensor Kit · Version 1.0</div>
+        <h1>Build something.<span>Learn everything.</span></h1>
+        <p class="hero-copy">A modular electronics kit for curious minds. Explore sensors, experiment with inputs and outputs, and turn small ideas into hands-on projects.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#modules">Explore the modules <span aria-hidden="true">→</span></a>
+          <a class="button button-secondary" href="#projects">See what you can build</a>
+        </div>
+        <div class="hero-footnote">Explore at your own pace. Start with one module and build from there.</div>
+      </div>
+      <div class="hero-visual" aria-label="Abstract NEXUS circuit board illustration" role="img">
+        <div class="visual-glow"></div>
+        <div class="kit-panel">
+          <div class="panel-top"><div><div class="panel-brand">NEXUS / MODULAR LAB</div><div class="panel-label">SENSOR KIT · 1.0</div></div><div class="panel-label"><span class="status-dot"></span>READY TO EXPLORE</div></div>
+          <div class="board">
+            <span class="board-trace trace-a"></span><span class="board-trace trace-b"></span><span class="board-trace trace-c"></span>
+            <span class="pin p1"></span><span class="pin p2"></span><span class="pin p3"></span><span class="pin p4"></span>
+            <div class="chip"><div><strong>NX</strong><small>MODULAR SYSTEM</small></div></div>
+          </div>
+          <div class="module-mini-grid">
+            <div class="module-mini"><b>🌡️</b><span>SENSORS</span></div>
+            <div class="module-mini"><b>👆</b><span>INPUT</span></div>
+            <div class="module-mini"><b>🌈</b><span>OUTPUT</span></div>
+            <div class="module-mini"><b>🔗</b><span>CONNECT</span></div>
+          </div>
+          <div class="panel-bottom"><span>Explore · Connect · Create</span><span>NX-01</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="quick-facts">
+    <div class="wrap facts">
+      <div class="fact"><strong>12 individual modules</strong><span>A range of sensing, input and output components</span></div>
+      <div class="fact"><strong>Learn by experimenting</strong><span>Practical building blocks for electronics projects</span></div>
+      <div class="fact"><strong>One modular kit</strong><span>Explore each component at your own pace</span></div>
+    </div>
+  </div>
+  <section class="section wrap" id="modules">
+    <div class="section-heading">
+      <div><div class="section-kicker">The collection</div><h2>Meet the modules.</h2></div>
+      <p class="section-intro">Get to know each component, what it does, and the electrical details to check before connecting it.</p>
+    </div>
+    <div class="module-tools">
+      <div class="search-wrap"><input id="search" class="search" type="search" placeholder="Search by name or function…" aria-label="Search modules"></div>
+      <div class="module-count" id="module-count" aria-live="polite">12 modules</div>
+    </div>
+    <div class="module-grid" id="grid">
+      <article class="module-card" data-key="5k linear potentiometer analog variable resistor">
+        <div class="module-top"><span class="module-icon">🎚️</span><span class="module-index">MODULE 01</span></div>
+        <h3>5K Linear Potentiometer</h3><p>Adjustable resistance for analog input experiments. Passive component; use a suitable circuit voltage for your controller.</p><span class="tag">PASSIVE · NO FIXED SUPPLY</span>
+      </article>
+      <article class="module-card" data-key="mlx90614 non contact infrared temperature pwm">
+        <div class="module-top"><span class="module-icon">🌡️</span><span class="module-index">MODULE 02</span></div>
+        <h3>MLX90614 Non-Contact IR Temperature</h3><p>Non-contact infrared temperature sensing. This module is configured for PWM output.</p><span class="tag">3.3V SUPPLY · PWM</span>
+      </article>
+      <article class="module-card" data-key="tsop1838 ir remote sensor receiver">
+        <div class="module-top"><span class="module-icon">📡</span><span class="module-index">MODULE 03</span></div>
+        <h3>TSOP1838 IR Remote Sensor</h3><p>Receives modulated infrared remote-control signals.</p><span class="tag">2–5.5V SUPPLY · DIGITAL</span>
+      </article>
+      <article class="module-card" data-key="ws2812b rgb led addressable">
+        <div class="module-top"><span class="module-icon">🌈</span><span class="module-index">MODULE 04</span></div>
+        <h3>WS2812B RGB LED</h3><p>Individually addressable RGB LED experiments.</p><span class="tag">3.5–5.3V SUPPLY · DIGITAL</span>
+      </article>
+      <article class="module-card" data-key="ttp223 touch capacitive input">
+        <div class="module-top"><span class="module-icon">👆</span><span class="module-index">MODULE 05</span></div>
+        <h3>TTP223 Touch</h3><p>Capacitive touch input module.</p><span class="tag">2–5.5V SUPPLY · DIGITAL</span>
+      </article>
+      <article class="module-card" data-key="dht11 thermo hygrometer humidity temperature">
+        <div class="module-top"><span class="module-icon">💧</span><span class="module-index">MODULE 06</span></div>
+        <h3>DHT11 Thermo-Hygrometer</h3><p>Basic ambient temperature and humidity sensing.</p><span class="tag">3.3–5.5V SUPPLY · DIGITAL</span>
+      </article>
+      <article class="module-card" data-key="10k ntc thermistor temperature resistor">
+        <div class="module-top"><span class="module-icon">🌡️</span><span class="module-index">MODULE 07</span></div>
+        <h3>10kΩ NTC Thermistor</h3><p>Temperature-dependent resistor for voltage-divider experiments. Passive component; voltage depends on the divider circuit.</p><span class="tag">PASSIVE · NO FIXED SUPPLY</span>
+      </article>
+      <article class="module-card" data-key="rumble vibration motors">
+        <div class="module-top"><span class="module-icon">〰️</span><span class="module-index">MODULE 08</span></div>
+        <h3>Rumble Motors</h3><p>Vibration output motors. These do not include driver circuits; confirm the exact motor's rated voltage before use.</p><span class="tag">3–6V SUPPLY · MOTOR</span>
+      </article>
+      <article class="module-card" data-key="mg90 continuous rotation servo">
+        <div class="module-top"><span class="module-icon">⚙️</span><span class="module-index">MODULE 09</span></div>
+        <h3>MG90 Continuous-Rotation Servo</h3><p>Continuous-rotation servo with an onboard control board.</p><span class="tag">4.8–6V SUPPLY · SERVO</span>
+      </article>
+      <article class="module-card" data-key="usb a data port breakout">
+        <div class="module-top"><span class="module-icon">🔗</span><span class="module-index">MODULE 10</span></div>
+        <h3>USB-A Data Port</h3><p>5 Cm USB data breakout. USB VBUS is nominally 5V; follow the USB host/device requirements.</p><span class="tag">5V VBUS · USB</span>
+      </article>
+      <article class="module-card" data-key="usb a data cable 50cm">
+        <div class="module-top"><span class="module-icon">🔗</span><span class="module-index">MODULE 11</span></div>
+        <h3>USB-A Data Cable</h3><p>50 Cm USB data cable for USB data connections. USB VBUS is nominally 5V.</p><span class="tag">5V VBUS · USB</span>
+      </article>
+      <article class="module-card" data-key="usb a power cable 30cm">
+        <div class="module-top"><span class="module-icon">🔗</span><span class="module-index">MODULE 12</span></div>
+        <h3>USB-A Power Cable</h3><p>30 Cm USB power cable. USB VBUS is nominally 5V.</p><span class="tag">5V VBUS · USB</span>
+      </article>
+    </div>
+    <div class="empty" id="empty" role="status">No matching modules. Try a different search.</div>
+  </section>
+  <section class="section wrap" id="projects">
+    <div class="section-heading">
+      <div><div class="section-kicker">Put it to work</div><h2>Start with an idea.</h2></div>
+      <p class="section-intro">A few starting points for exploring the kit. Step-by-step project guides are being prepared.</p>
+    </div>
+    <div class="split-section">
+      <article class="feature-card"><div class="feature-icon">🧪</div><h3>Get to know your kit</h3><p>Set up your breadboard, identify the power rails, and learn the kit's wire and heat-shrink color conventions.</p><span class="tag">GUIDE IN PROGRESS</span></article>
+      <article class="feature-card"><div class="feature-icon">📈</div><h3>Turn movement into data</h3><p>Use the linear potentiometer to explore analog input and see how a changing resistance becomes a changing reading.</p><span class="tag">GUIDE IN PROGRESS</span></article>
+      <article class="feature-card"><div class="feature-icon">💡</div><h3>Bring color to a project</h3><p>Experiment with the WS2812B RGB LED and discover how individually addressable lighting works.</p><span class="tag">GUIDE IN PROGRESS</span></article>
+      <article class="feature-card"><div class="feature-icon">🌡️</div><h3>Explore temperature sensing</h3><p>Compare contact-based temperature experiments with non-contact infrared sensing.</p><span class="tag">GUIDE IN PROGRESS</span></article>
+    </div>
+  </section>
+  <section class="section wrap" id="resources">
+    <div class="resources">
+      <div><div class="section-kicker">Downloads & documentation</div><h3>Your next experiment starts here.</h3><p>Example sketches, quick-start documents, and reference files will be collected here as each resource is checked and prepared.</p><div class="resource-status" style="margin-top:17px">Resource library in preparation</div></div>
+      <a class="button button-secondary" href="#support">Contact support ↗</a>
+    </div>
+  </section>
+  <section class="section wrap" id="support">
+    <div class="section-heading">
+      <div><div class="section-kicker">Here when you need us</div><h2>Support & essentials.</h2></div>
+      <p class="section-intro">Check the component details and wiring conventions before powering a circuit. When in doubt, ask first.</p>
+    </div>
+    <div class="support-grid">
+      <div class="support-card">
+        <div class="section-kicker">Questions?</div><h3>Let's figure it out.</h3>
+        <p>For kit questions, module details, or help getting started, use the contact address below.</p>
+        <a class="email-link" href="mailto:ruzgarefecelik67@gmail.com">ruzgarefecelik67@gmail.com ↗</a>
+      </div>
+      <div class="notes-card">
+        <h3>Connection reference</h3>
+        <div class="note-block"><strong>Supply voltage notes</strong><p>Voltage labels show the component supply range or nominal rail, not necessarily the logic-signal voltage. Passive parts have no fixed supply voltage. Check the exact component variant and wiring before powering it.</p></div>
+        <div class="note-block"><strong>Heat shrink color convention</strong><p>Red = VCC · Black = GND · Yellow = signal/data.<br>Heat shrink colors are identifiers, not a substitute for checking the module pinout and voltage rating. Some modules need additional driver or support circuitry.</p></div>
+        <div class="note-block"><strong>Wire color convention</strong><p>Red = VCC · Black = GND · Green / white = signal / data.<br>Wire colors are identifiers, not a substitute for checking the module pinout and voltage rating. Some modules need additional driver or support circuitry.</p></div>
+      </div>
+    </div>
+  </section>
 </main>
-<footer><div class="wrap">NEXUS Sensor Kit · Help Center · Part of the Rüzgar GitHub Pages site</div></footer>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a class="brand" href="#top"><span class="brand-mark">NX</span><span>NEXUS<small>SENSOR KIT</small></span></a>
+    <div class="footer-copy">© 2026 NEXUS Sensor Kit · Product information and learning resources</div>
+    <nav class="footer-links" aria-label="Footer navigation"><a href="#modules">Modules</a><a href="#resources">Resources</a><a href="#support">Support</a></nav>
+  </div>
+</footer>
 <script>
-const input=document.getElementById('search'),cards=[...document.querySelectorAll('#grid .card')],empty=document.getElementById('empty');
-input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();let n=0;for(const c of cards){const ok=(c.dataset.key+' '+c.innerText).toLowerCase().includes(q);c.hidden=!ok;if(ok)n++}empty.style.display=n?'none':'block'});
+const input=document.getElementById('search');
+const cards=[...document.querySelectorAll('#grid .module-card')];
+const empty=document.getElementById('empty');
+const count=document.getElementById('module-count');
+input.addEventListener('input',()=>{
+  const q=input.value.trim().toLowerCase();
+  let visible=0;
+  for(const card of cards){
+    const matches=(card.dataset.key+' '+card.innerText).toLowerCase().includes(q);
+    card.hidden=!matches;
+    if(matches) visible++;
+  }
+  count.textContent=visible+' of '+cards.length+' modules';
+  empty.style.display=visible?'none':'block';
+});
 </script>
-</body></html>
+</body>
+</html>
