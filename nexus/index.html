@@ -116,7 +116,7 @@ h2{margin:7px 0 0;font-size:clamp(30px,4vw,43px);line-height:1.1;letter-spacing:
 .support-card,.notes-card{padding:26px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,#111f35,#0d1728)}
 .support-card h3,.notes-card h3{margin:0 0 9px;font-size:18px}
 .support-card p{margin:0;color:var(--muted);font-size:13px}
-.email-link{display:inline-flex;margin-top:19px;padding:11px 14px;border:1px solid rgba(118,220,255,.25);border-radius:10px;background:rgba(68,143,219,.08);color:var(--cyan);font-size:12px;font-weight:750;overflow-wrap:anywhere}
+.email-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:19px}.email-link{display:inline-flex;padding:11px 14px;border:1px solid rgba(118,220,255,.25);border-radius:10px;background:rgba(68,143,219,.08);color:var(--cyan);font-size:12px;font-weight:750;overflow-wrap:anywhere}.copy-email{min-height:40px;padding:0 13px;border:1px solid var(--line-strong);border-radius:10px;background:rgba(255,255,255,.035);color:var(--text);font-size:11px;font-weight:750;cursor:pointer;transition:background .2s,border-color .2s}.copy-email:hover{border-color:rgba(118,220,255,.45);background:rgba(68,143,219,.1)}.copy-status{color:var(--mint);font-size:10px}
 .note-block{padding:15px 0;border-top:1px solid var(--line)}
 .note-block:first-of-type{margin-top:10px}
 .note-block strong{display:block;margin-bottom:4px;font-size:11px;letter-spacing:.04em}
@@ -288,7 +288,7 @@ h2{margin:7px 0 0;font-size:clamp(30px,4vw,43px);line-height:1.1;letter-spacing:
       <div class="support-card">
         <div class="section-kicker">Questions?</div><h3>Let's figure it out.</h3>
         <p>For kit questions, module details, or help getting started, use the contact address below.</p>
-        <a class="email-link" href="mailto:ruzgarefecelik67@gmail.com">ruzgarefecelik67@gmail.com ↗</a>
+        <div class="email-actions"><a class="email-link" href="mailto:ruzgarefecelik67@gmail.com">ruzgarefecelik67@gmail.com ↗</a><button class="copy-email" id="copy-email" type="button">Copy email</button><span class="copy-status" id="copy-status" role="status" aria-live="polite"></span></div>
       </div>
       <div class="notes-card">
         <h3>Connection reference</h3>
@@ -321,6 +321,32 @@ input.addEventListener('input',()=>{
   }
   count.textContent=visible+' of '+cards.length+' modules';
   empty.style.display=visible?'none':'block';
+});
+const copyButton=document.getElementById('copy-email');
+const copyStatus=document.getElementById('copy-status');
+copyButton.addEventListener('click',async()=>{
+  const email='ruzgarefecelik67@gmail.com';
+  try{
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(email);
+    }else{
+      const helper=document.createElement('textarea');
+      helper.value=email;
+      helper.setAttribute('readonly','');
+      helper.style.position='absolute';
+      helper.style.left='-9999px';
+      document.body.appendChild(helper);
+      helper.select();
+      const copied=document.execCommand('copy');
+      helper.remove();
+      if(!copied) throw new Error('Clipboard copy was unavailable');
+    }
+    copyStatus.textContent='Copied!';
+    copyButton.textContent='Copied ✓';
+  }catch(error){
+    copyStatus.textContent='Copy unavailable. Select the address instead.';
+    copyButton.textContent='Try again';
+  }
 });
 </script>
 </body>
