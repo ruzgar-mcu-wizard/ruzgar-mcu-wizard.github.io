@@ -41,7 +41,7 @@ Use Arduino IDE Library Manager and install the library named in the correspondi
 ## Important electrical notes
 
 - The classic Nano uses **5V logic**. Do not connect a Nano output directly to an input that is only rated for 3.3V.
-- A 3.3V sensor output may be readable by the Nano, but the actual guaranteed HIGH level and noise margin depend on the exact sensor and supply. The MLX90614 at 3.3V has limited logic-high margin against a 5V ATmega328P input; use a suitable buffer/translator if readings are unreliable.
+- A 3.3V sensor output is not automatically guaranteed to meet a 5V Nano's input-high threshold. In particular, the MLX90614 B-version is specified for 3.0V nominal operation (2.6–3.6V), and its output HIGH is specified as VDD − 0.25V. Use a suitable 3.3V-input / 5V-output buffer for a robust PWM connection to the Nano.
 - The MLX90614 sketch reads the **PWM pin**, not I²C. PWM mode is enabled in the sensor's EEPROM. The sketch assumes **single PWM format** and uses the standard EEPROM temperature range of **−20°C to +120°C**. Change the two constants in the sketch if your EEPROM temperature limits were customized. The sketch does not write to EEPROM or change the sensor configuration.
 - In PWM mode, the MLX90614's SCL input must be held HIGH. Some breakout boards handle this on the PCB; check your exact board. If SCL is exposed, follow the module's PWM wiring instructions.
 - The rumble motors have no built-in driver. **Never connect a motor directly to D2 or a Nano power pin.** Use an appropriately rated transistor/MOSFET driver, a motor supply, common ground, and a flyback diode for a brushed DC motor.
@@ -51,4 +51,4 @@ Use Arduino IDE Library Manager and install the library named in the correspondi
 
 ## Manufacturer reference
 
-The MLX90614 PWM timing and EEPROM scaling are described in the [Melexis MLX90614 datasheet](https://www.melexis.com/en/documents/documentation/datasheets/datasheet-mlx90614).
+The MLX90614 PWM timing, EEPROM scaling, and electrical limits are described in the [Melexis MLX90614 datasheet](https://www.melexis.com/en/documents/documentation/datasheets/datasheet-mlx90614). The Nano input thresholds are listed in the [Microchip ATmega328P datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7810-Automotive-Microcontrollers-ATmega328P_Datasheet.pdf).
