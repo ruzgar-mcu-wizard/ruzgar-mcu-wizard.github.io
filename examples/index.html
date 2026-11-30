@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="NEXUS Sensor Kit Arduino Nano example sketches, downloads, and wiring references.">
+<title>Arduino Examples | NEXUS Sensor Kit</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#101a2c;--panel2:#14223a;--blue:#4b91ff;--cyan:#76dcff;--mint:#85f0d1;--text:#f1f6ff;--muted:#9aaac2;--line:rgba(181,207,255,.13);--line2:rgba(181,207,255,.23);--radius:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 75% 0%,rgba(39,105,207,.19),transparent 38%),radial-gradient(ellipse at 5% 42%,rgba(27,107,133,.08),transparent 35%)}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,calc(100% - 42px));margin:auto}
+header{position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line);background:rgba(8,13,24,.86);backdrop-filter:blur(18px)}
+nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:11px;font-size:13px;font-weight:850;letter-spacing:.13em}
+.mark{width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(118,220,255,.35);border-radius:11px;background:linear-gradient(145deg,rgba(75,145,255,.28),rgba(118,220,255,.08));color:var(--cyan);font-size:12px;letter-spacing:-.05em}
+.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.2em}
+.navlinks{display:flex;align-items:center;gap:20px;color:var(--muted);font-size:12px;font-weight:700}
+.navlinks a:hover{color:var(--cyan)}
+.hero{padding:78px 0 44px}
+.kicker{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:10px;font-weight:850;letter-spacing:.2em;text-transform:uppercase}
+.kicker:before{content:"";width:22px;height:1px;background:var(--cyan)}
+h1{max-width:760px;margin:18px 0 14px;font-size:clamp(42px,7vw,70px);line-height:1;letter-spacing:-.065em}
+h1 span{color:transparent;background:linear-gradient(100deg,#78dfff 3%,#599dff 62%,#9d9aff);background-clip:text;-webkit-background-clip:text}
+.lead{max-width:680px;margin:0;color:var(--muted);font-size:16px;line-height:1.8}
+.hero-meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+.pill{padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.025);color:#b8cbe5;font-size:10px;font-weight:800;letter-spacing:.06em}
+.notice{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 34px}
+.notice article{padding:17px 19px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,rgba(18,34,57,.85),rgba(12,22,39,.9))}
+.notice strong{display:block;margin-bottom:4px;font-size:12px}
+.notice p{margin:0;color:var(--muted);font-size:11px;line-height:1.7}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:32px 0 18px}
+.section-head h2{margin:5px 0 0;font-size:25px;letter-spacing:-.04em}
+.section-head p{max-width:420px;margin:0;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{position:relative;display:flex;flex-direction:column;min-height:190px;padding:21px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,#111f35,#0d1728);transition:transform .2s,border-color .2s,background .2s;overflow:hidden}
+.card:hover{transform:translateY(-3px);border-color:rgba(118,220,255,.33);background:linear-gradient(145deg,#172943,#101d31)}
+.cardtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+.emoji{width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(118,220,255,.18);border-radius:12px;background:rgba(67,144,220,.09);font-size:20px}
+.pin{color:#8fa4c0;font-size:9px;font-weight:850;letter-spacing:.13em}
+h3{margin:0 0 6px;font-size:15px;letter-spacing:-.015em}
+.desc{margin:0 0 15px;color:var(--muted);font-size:11px;line-height:1.7}
+.meta{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.tag{padding:5px 8px;border:1px solid rgba(118,220,255,.16);border-radius:7px;background:rgba(63,139,216,.07);color:#aad8ff;font-size:9px;font-weight:850;letter-spacing:.05em}
+.actions{display:flex;align-items:center;gap:13px;margin-top:16px}
+.download{display:inline-flex;align-items:center;justify-content:center;min-height:35px;padding:0 12px;border-radius:9px;background:linear-gradient(105deg,#367cf0,#4da9f5);color:white;font-size:10px;font-weight:850}
+.source{color:#a9c1df;font-size:10px;font-weight:800}
+.source:hover{color:var(--cyan)}
+.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:56px}
+.doc{padding:18px;border:1px solid var(--line);border-radius:14px;background:rgba(17,31,53,.72)}
+.doc strong{display:block;margin-bottom:5px;font-size:12px}
+.doc p{margin:0 0 12px;color:var(--muted);font-size:10px;line-height:1.7}
+.doc a{color:var(--cyan);font-size:10px;font-weight:850}
+footer{border-top:1px solid var(--line);background:#070b13}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:23px 0;color:#71839e;font-size:10px}
+@media(max-width:700px){.notice,.grid,.docs{grid-template-columns:1fr}.hero{padding-top:58px}.section-head{align-items:flex-start;flex-direction:column}.foot{align-items:flex-start;flex-direction:column}.navlinks{gap:12px}.wrap{width:min(100% - 32px,560px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main navigation">
+      <a class="brand" href="/nexus/"><span class="mark">NX</span><span>NEXUS<small>SENSOR KIT</small></span></a>
+      <div class="navlinks"><a href="/nexus/">Kit overview ↗</a><a href="https://github.com/ruzgar-mcu-wizard/ruzgar-mcu-wizard.github.io/tree/main/examples" target="_blank" rel="noopener">GitHub folder ↗</a></div>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker">NEXUS Sensor Kit · Learning library</div>
+    <h1>Make it work.<br><span>Then make it yours.</span></h1>
+    <p class="lead">Standalone Arduino sketches for exploring every electronic module in the kit. Pick one example, wire the module, upload the sketch, and experiment.</p>
+    <div class="hero-meta"><span class="pill">CLASSIC 5V ARDUINO NANO</span><span class="pill">ATMEGA328P · 16 MHz</span><span class="pill">10 SKETCHES · 3 REFERENCE FILES</span></div>
+  </section>
+
+  <section class="notice" aria-label="Setup notes">
+    <article><strong>Pin convention</strong><p>Every digital example uses D2. The potentiometer and NTC analog examples use A0. Upload one standalone sketch at a time.</p></article>
+    <article><strong>Check power before wiring</strong><p>The Nano uses 5V logic. Verify each module's supply and signal limits. Motors need an external driver; servos and LEDs may need a separate supply.</p></article>
+  </section>
+
+  <div class="section-head"><div><div class="kicker">Analog input</div><h2>Read a changing voltage.</h2></div><p>These examples use the Nano's A0 analog input and the built-in Arduino functions.</p></div>
+  <section class="grid" aria-label="Analog examples">
+    <article class="card"><div class="cardtop"><span class="emoji">🎚️</span><span class="pin">A0 · BUILT-IN</span></div><h3>5K Linear Potentiometer</h3><p class="desc">Read the wiper voltage and raw 10-bit ADC value as the knob moves.</p><div class="meta"><span class="tag">ANALOG INPUT</span><span class="tag">NO LIBRARY</span></div><div class="actions"><a class="download" href="./potentiometer.ino" download>Download sketch ↓</a><a class="source" href="https://github.com/ruzgar-mcu-wizard/ruzgar-mcu-wizard.github.io/blob/main/examples/potentiometer.ino" target="_blank" rel="noopener">View source ↗</a></div></article>
+    <article class="card"><div class="cardtop"><span class="emoji">🌡️</span><span class="pin">A0 · BUILT-IN</span></div><h3>10kΩ NTC Thermistor</h3><p class="desc">Explore a resistor divider and inspect raw ADC and voltage readings. Add the required 10kΩ fixed resistor.</p><div class="meta"><span class="tag">ANALOG INPUT</span><span class="tag">NO LIBRARY</span></div><div class="actions"><a class="download" href="./ntc_thermistor.ino" download>Download sketch ↓</a><a class="source" href="https://github.com/ruzgar-mcu-wizard/ruzgar-mcu-wizard.github.io/blob/main/examples/ntc_thermistor.ino" target="_blank" rel="noopener">View source ↗</a></div></article>
+  </section>
+
+  <div class="section-head"><div><div class="kicker">Digital sensors</div><h2>Give your Nano some senses.</h2></div><p>All digital sensor outputs connect to D2 in these examples.</p></div>
+  <section class="grid" aria-label="Digital sensor examples">
+    <article class="card"><div class="cardtop"><span class="emoji">🌡️</span><span class="pin">D2 · PWM</span></div><h3>MLX90614 Non-Contact IR Temperature</h3><p class="desc">Reads the sensor's EEPROM-configured single-PWM output and converts duty cycle using the configured temperature range. No I²C library.</p><div class="meta"><span class="tag">3.3V MODULE</span><span class="tag">NO LIBRARY</span></div><div class="actions"><a class="download" href="./mlx90614_pwm.ino" download>Download sketch ↓</a><a class="source" href="https://github.com/ruzgar-mcu-wizard/ruzgar-mcu-wizard.github.io/blob/main/examples/mlx90614_pwm.ino" target="_blank" rel="noopener">View source ↗</a></div></article>
+    <article class="card"><div class="cardtop"><span class="emoji">📡</span><span class="pin">D2 · DIGITAL</span></div><h3>TSOP1838 IR Remote Receiver</h3><p class="desc">Decode supported remote-control protocols and print address and command values to Serial Monitor.</p><div class="meta"><span class="tag">ARDUINO-IRREMOTE</span></div><div class="actions"><a class="download" href="./tsop1838_ir.ino" download>Download sketch ↓</a><a class="source" href="https://github.com/ruzgar-mcu-wizard/ruzgar-mcu-wizard.github.io/blob/main/examples/tsop1838_ir.ino" target="_blank" rel="noopener">View source ↗</a></div></article>
+    <article class="card"><div class="cardtop"><span class="emoji">👆</span><span class="pin">D2 · DIGITAL</span></div><h3>TTP223 Capacitive Touch</h3><p class="desc">Detect touch and release events from the capacitive touch module.</p><div class="meta"><span class="tag">NO LIBRARY</span></div><div class="actions"><a class="download" href="./ttp223_touch.ino" download>Download sketch ↓</a><a class="source" href="https://github.com/ruzgar-mcu-wizard/ruzgar-mcu-wizard.github.io/blob/main/examples/ttp223_touch.ino" target="_blank" rel="noopener">View source ↗</a></div></article>
+    <article class="card"><div class="cardtop"><span class="emoji">💧</span><span class="pin">D2 · DIGITAL</span></div><h3>DHT11 Temperature & Humidity</h3><p class="desc">Read ambient temperature and relative humidity at the sensor's recommended interval.</p><div class="meta"><span class="tag">DHT SENSOR LIBRARY</span><span class="tag">ADAFRUIT</span></div><div class="actions"><a class="download" href="./dht11.ino" download>Download sketch ↓</a><a class="source" href="https://github.com/ruzgar-mcu-wizard/ruzgar-mcu-wizard.github.io/blob/main/examples/dht11.ino" target="_blank" rel="noopener">View source ↗</a></div></article>
+  </section>
+
+  <div class="section-head"><div><div class="kicker">Outputs & motion</div><h2>Make something happen.</h2></div><p>Output modules need suitable power and driver circuitry. Read each sketch's header notes before connecting hardware.</p></div>
+  <section class="grid" aria-label="Output examples">
+    <article class="card"><div class="cardtop"><span class="emoji">🌈</span><span class="pin">D2 · ADAFRUIT</span></div><h3>WS2812B RGB LED · Adafruit NeoPixel</h3><p class="desc">Cycle through red, green, blue, and off using the Adafruit library.</p><div class="meta"><span class="tag">ADAFRUIT NEOPIXEL</span></div><div class="actions"><a class="download" href="./ws2812b_adafruit.ino" download>Download sketch ↓</a><a class="source" href="https://github.com/ruzgar-mcu-wizard/ruzgar-mcu-wizard.github.io/blob/main/examples/ws2812b_adafruit.ino" target="_blank" rel="noopener">View source ↗</a></div></article>
+    <article class="card"><div class="cardtop"><span class="emoji">🌈</span><span class="pin">D2 · FASTLED</span></div><h3>WS2812B RGB LED · FastLED</h3><p class="desc">The same RGB color-cycle experiment implemented with FastLED instead.</p><div class="meta"><span class="tag">FASTLED</span></div><div class="actions"><a class="download" href="./ws2812b_fastled.ino" download>Download sketch ↓</a><a class="source" href="https://github.com/ruzgar-mcu-wizard/ruzgar-mcu-wizard.github.io/blob/main/examples/ws2812b_fastled.ino" target="_blank" rel="noopener">View source ↗</a></div></article>
+    <article class="card"><div class="cardtop"><span class="emoji">〰️</span><span class="pin">D2 · DRIVER INPUT</span></div><h3>Rumble Motors</h3><p class="desc">Pulse an external motor-driver input. The kit motors have no driver and must never be powered directly from a Nano pin.</p><div class="meta"><span class="tag">EXTERNAL DRIVER REQUIRED</span></div><div class="actions"><a class="download" href="./rumble_motor.ino" download>Download sketch ↓</a><a class="source" href="https://github.com/ruzgar-mcu-wizard/ruzgar-mcu-wizard.github.io/blob/main/examples/rumble_motor.ino" target="_blank" rel="noopener">View source ↗</a></div></article>
+    <article class="card"><div class="cardtop"><span class="emoji">⚙️</span><span class="pin">D2 · SERVO SIGNAL</span></div><h3>MG90 Continuous-Rotation Servo</h3><p class="desc">Demonstrate forward, stop, and reverse commands. Adjust the neutral pulse for your individual servo.</p><div class="meta"><span class="tag">SERVO LIBRARY</span><span class="tag">SEPARATE POWER</span></div><div class="actions"><a class="download" href="./mg90_continuous_servo.ino" download>Download sketch ↓</a><a class="source" href="https://github.com/ruzgar-mcu-wizard/ruzgar-mcu-wizard.github.io/blob/main/examples/mg90_continuous_servo.ino" target="_blank" rel="noopener">View source ↗</a></div></article>
+  </section>
+
+  <div class="section-head"><div><div class="kicker">Reference</div><h2>Before you connect.</h2></div><p>Keep the electrical notes close, especially when mixing 5V and 3.3V modules.</p></div>
+  <section class="docs" aria-label="Reference documents">
+    <article class="doc"><strong>📘 Setup & example index</strong><p>Pin conventions, library dependencies, sketch list, and the most important electrical notes.</p><a href="https://github.com/ruzgar-mcu-wizard/ruzgar-mcu-wizard.github.io/blob/main/examples/README.md" target="_blank" rel="noopener">Read README ↗</a></article>
+    <article class="doc"><strong>↔️ Logic-level shifting</strong><p>When to shift 5V Nano outputs down, when 3.3V outputs can be read, and why signal direction matters.</p><a href="./logic_level_shifting.md" target="_blank" rel="noopener">Open wiring guide ↗</a></article>
+    <article class="doc"><strong>🔗 USB-A connections</strong><p>USB VBUS, ground, D+ and D− basics for the kit's port and cables.</p><a href="./usb_connections.md" target="_blank" rel="noopener">Open USB notes ↗</a></article>
+  </section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 NEXUS Sensor Kit · Arduino example library</span><a href="/nexus/">Back to NEXUS overview ↗</a></div></footer>
+</body>
+</html>
