@@ -54,11 +54,17 @@ void loop() {
   float duty = (float)highUs / (float)periodUs;
 
   // Single-PWM valid data normally occupies 12.5% to 62.5% duty.
-  // A duty near 87.5% indicates the MLX90614 fatal EEPROM error band.
-  if (duty < 0.10f || duty > 0.70f) {
+  // The datasheet identifies 87.5% as the fatal EEPROM error indication.
+  if (duty > 0.82f && duty < 0.93f) {
+    Serial.println(F("MLX90614 fatal EEPROM error indication (about 87.5% duty)."));
+    delay(500);
+    return;
+  }
+
+  if (duty < 0.10f || duty > 0.65f) {
     Serial.print(F("Unexpected single-PWM duty cycle: "));
     Serial.print(duty * 100.0f, 2);
-    Serial.println(F("%; check PWM format and sensor status."));
+    Serial.println(F("%; check PWM format, wiring and sensor status."));
     delay(300);
     return;
   }
